@@ -16,13 +16,13 @@ app.post("/apns/:account/:token", async (c) => {
     await sendNotification(account, body, deviceToken, c.env);
     return c.body(null, 204);
   } catch (e) {
-    const status = (e as Response).status;
-    switch (status) {
-      case 401:
-      case 403:
-      case 404:
-      case 410:
-        throw new HTTPException(410);
+    if (typeof e === "object" && e !== null && "status" in e) {
+      switch (e.status) {
+        case 400:
+        case 404:
+        case 410:
+          throw new HTTPException(410);
+      }
     }
     throw new HTTPException();
   }

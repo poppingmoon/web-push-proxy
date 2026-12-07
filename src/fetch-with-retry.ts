@@ -22,7 +22,7 @@ export async function fetchWithRetry(
   };
 
   if (
-    retryOptions.retryAttempts <= retryOptions.maxRetries &&
+    retryOptions.retryAttempts < retryOptions.maxRetries &&
     (response.status === 429 || response.status === 503)
   ) {
     const delay = getRetryDelay(response, retryOptions);
@@ -39,7 +39,7 @@ export async function fetchWithRetry(
     }
   }
 
-  throw response;
+  return response;
 }
 
 function getRetryDelay(
